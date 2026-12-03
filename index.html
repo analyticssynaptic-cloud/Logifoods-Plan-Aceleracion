@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dolores Premium · Plan de aceleración · Reporte de ejecución</title>
+<style>
+:root{--navy:#0b1226;--navy2:#111b3a;--card:#16224a;--line:#2a3a6b;--gold:#e0b341;--gold2:#f5d77a;--cy:#38d0e8;--tx:#eef2ff;--mut:#9fb0d8;--ok:#34d399;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--navy);color:var(--tx);overflow-x:hidden}
+section{min-height:100vh;scroll-snap-align:start;padding:5vh 6vw 7vh;display:flex;flex-direction:column;justify-content:center;position:relative;border-bottom:1px solid #1b2850}
+section:nth-child(even){background:var(--navy2)}
+.tag{color:var(--gold);letter-spacing:.18em;font-size:.78rem;font-weight:700;text-transform:uppercase;margin-bottom:.6rem}
+h1{font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.05;font-weight:800}h2{font-size:clamp(1.6rem,3.2vw,2.6rem);margin-bottom:.4rem;font-weight:800}
+h1 em,h2 em{color:var(--gold);font-style:normal}
+.sub{color:var(--mut);max-width:62rem;margin:.5rem 0 1.6rem;font-size:1.05rem;line-height:1.5}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}@media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.kpi .v{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--gold2);line-height:1}.kpi .l{color:var(--mut);margin-top:.5rem;font-size:.92rem}.kpi .n{color:var(--cy);font-size:.8rem;margin-top:.3rem}
+.hero{background:radial-gradient(1200px 600px at 80% 10%,#1f3a8a55,transparent),linear-gradient(135deg,#0b1226,#142355)}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:6px 16px;font-size:.85rem;margin-top:1.4rem;margin-right:8px}
+.nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:9}
+.nav a{width:11px;height:11px;border-radius:50%;background:#3a4a7a;display:block;transition:.2s}.nav a.on{background:var(--gold);transform:scale(1.35)}
+@media(max-width:700px){.nav{display:none}}
+.hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:.74rem;opacity:.7;z-index:9}
+svg text{fill:var(--mut);font-size:12px;font-family:inherit}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}.bar .nm{width:110px;color:var(--tx);flex:none}.bar .tr{flex:1;background:#0e1733;border-radius:8px;height:22px;overflow:hidden}.bar .fi{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:8px}.bar .nu{width:90px;text-align:right;color:var(--gold2);font-weight:700;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:560px}.cal div{aspect-ratio:1.25;border-radius:8px;font-size:.72rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e1733;color:#5d6e9c}
+.cal .hd{background:none;aspect-ratio:auto;color:var(--mut);font-weight:700}.cal .a{background:#1a4d7a;color:#fff}.cal .a2{background:#1f7a8c;color:#fff}.cal .a3{background:var(--gold);color:#0b1226;font-weight:700}.cal .post{outline:1px dashed var(--cy)}.cal b{font-size:.62rem;opacity:.9}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.78rem;color:var(--mut)}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.big{font-size:clamp(3rem,8vw,6rem);font-weight:900;color:var(--gold2);line-height:1}.big small{font-size:.35em;color:var(--mut);font-weight:600}
+label{display:block;font-size:.84rem;color:var(--mut);margin:12px 0 5px}input[type=number]{width:100%;background:#0e1733;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:11px 13px;font-size:1.05rem}input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.res{margin-top:14px;padding:14px 16px;border-radius:12px;background:#0e1733;border:1px dashed var(--gold);font-size:1.05rem}.res b{color:var(--gold2);font-size:1.5rem}
+.photos{columns:4 200px;column-gap:14px}.photos figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:zoom-in}.photos img{width:100%;display:block}.photos figcaption{padding:9px 12px;font-size:.78rem;color:var(--mut)}.photos figcaption b{color:var(--tx);display:block}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}#lb img{max-width:92vw;max-height:92vh;border-radius:12px}#lb.on{display:flex}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{color:var(--gold);text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;padding:8px;border-bottom:1px solid var(--line)}td{padding:8px;border-bottom:1px solid #1e2c58}td.r,th.r{text-align:right}
+.find{border-left:4px solid var(--gold);padding-left:16px;margin-bottom:16px}.find b{color:var(--gold2)}.find p{color:var(--mut);margin-top:4px;line-height:1.5}
+.warn{border-left-color:var(--warn)}.warn b{color:var(--warn)}
+.foot{position:absolute;left:6vw;bottom:2vh;color:#5d6e9c;font-size:.72rem}
+@media print{html{scroll-snap-type:none}section{min-height:auto;page-break-after:always}.nav,.hint{display:none}}
+</style></head><body>
+<div class="nav" id="nav"></div><div class="hint">↑ ↓ / espacio para navegar</div>
+
+<section class="hero" id="s0"><div class="tag">LogiFoods · Dolores Premium · Fase IV Cadenas Retail 2026</div>
+<h1>Plan de aceleración<br><em>Reporte de ejecución</em></h1>
+<p class="sub">Avance de la activación en punto de venta desde el 23 de octubre. Corte oficial: <b id="c0"></b>. Se incluye además lo ocurrido hasta el último dato registrado (<span id="c1"></span>).</p>
+<div><span class="pill">Reunión con Dolores · viernes</span><span class="pill">Fuente: registros de impulsadoras (ingresos y ventas)</span></div></section>
+
+<section id="s1"><div class="tag">Resumen</div><h2>Dónde estamos <em>a la fecha</em></h2>
+<p class="sub">Cifras acumuladas del 23 oct al 29 nov. Entre paréntesis, lo que suma la semana en curso hasta el 2 dic.</p>
+<div class="grid g4" id="kpis"></div>
+<div class="card" style="margin-top:16px"><b style="color:var(--gold2)">En una línea:</b> <span id="oneliner"></span></div></section>
+
+<section id="s2"><div class="tag">Punto 1 · Días de activación</div><h2>Días activados y <em>días que faltan</em></h2>
+<div class="grid g2" style="align-items:center"><div>
+<div class="big"><span id="d_act"></span><small> días con activación</small></div>
+<p class="sub" id="d_txt"></p>
+<div class="card"><label for="meta">Meta total de días del plan (ingrésala para calcular lo que falta)</label><input type="number" id="meta" min="1" placeholder="p. ej. 60">
+<div class="res" id="falta">Ingresa la meta de días del plan para ver cuántos faltan.</div></div></div>
+<div><div class="cal" id="cal"></div><div class="leg"><span><i style="background:#1a4d7a"></i>1–10 uds</span><span><i style="background:#1f7a8c"></i>11–30</span><span><i style="background:var(--gold)"></i>31+</span><span><i style="background:#0e1733"></i>sin registro</span><span><i style="outline:1px dashed var(--cy);background:#0e1733"></i>posterior al corte</span></div></div></div></section>
+
+<section id="s3"><div class="tag">Punto 2 · Ventas y crecimiento</div><h2>Ventas por semana: <em>crecimiento sostenido</em></h2>
+<p class="sub">Unidades vendidas en las activaciones. Se compara contra el arranque de la propia campaña (sin usar inventario inicial, porque los inventarios no son confiables).</p>
+<div class="grid g2"><div class="card"><svg id="wk" viewBox="0 0 640 330" width="100%"></svg><p style="color:var(--mut);font-size:.78rem;margin-top:8px">Barra cian: semana en curso (parcial, hasta 2 dic). Franja naranja: un solo registro atípico (Supermu Poblado, 96 uds el 20 nov).</p></div>
+<div class="grid" style="align-content:start"><div class="card kpi"><div class="v" id="gr"></div><div class="l">crecimiento: promedio de las 2 últimas semanas completas vs. las 2 primeras</div><div class="n" id="gr2"></div></div>
+<div class="card kpi"><div class="v" id="pa"></div><div class="l">unidades por activación (antes: <span id="pa0"></span>)</div><div class="n">cada visita rinde más</div></div>
+<div class="card kpi"><div class="v" id="mn"></div><div class="l">octubre (9 días) → noviembre (completo)</div></div></div></div></section>
+
+<section id="s4"><div class="tag">Ventas · detalle</div><h2>Dónde y <em>qué</em> se vende</h2>
+<div class="grid g3"><div class="card"><h3 style="margin-bottom:8px">Por ciudad</h3><div id="b_ciu"></div></div><div class="card"><h3 style="margin-bottom:8px">Por cadena</h3><div id="b_cad"></div></div><div class="card"><h3 style="margin-bottom:8px">Por producto</h3><div id="b_pro"></div></div></div>
+<div class="card" style="margin-top:16px"><h3 style="margin-bottom:6px">Top 10 puntos de venta</h3><table><thead><tr><th>Cadena</th><th>PDV</th><th>Ciudad</th><th class="r">Uds</th><th class="r">Visitas</th></tr></thead><tbody id="t_pdv"></tbody></table></div></section>
+
+<section id="s5"><div class="tag">Punto 3 · Fotos representativas</div><h2>Así se ve la <em>activación en piso</em></h2>
+<p class="sub">Registros fotográficos de las impulsadoras en punto de venta (uniforme Dolores, producto y exhibición). Toca una foto para ampliarla.</p><div class="photos" id="ph"></div></section>
+
+<section id="s6"><div class="tag">Punto 4 · Inversión</div><h2>Cuánto llevamos <em>invertido</em></h2>
+<p class="sub">Los registros operativos no incluyen costos. Ingresa los valores y la presentación calcula el total (se guardan solo en tu navegador).</p>
+<div class="grid g2"><div class="card"><label>Tarifa por activación / jornada de impulsadora (COP)</label><input type="number" id="i_tar" placeholder="0">
+<label>Otros costos de ejecución: supervisión, transporte, dotación (COP)</label><input type="number" id="i_otr" placeholder="0">
+<label>Insumos (COP)</label><input type="number" id="i_ins" placeholder="0">
+<label>Producto para degustación (COP)</label><input type="number" id="i_deg" placeholder="0"></div>
+<div class="card"><div class="kpi"><div class="l">Activaciones ejecutadas (hasta 29 nov)</div><div class="v" id="v_act"></div></div><div class="res" id="v_res" style="margin-top:18px">Completa los valores para ver la inversión total.</div>
+<div class="res" id="v_upd" style="display:none"></div></div></div></section>
+
+<section id="s7"><div class="tag">Hallazgos y pendientes</div><h2>Lo que hay que <em>decirle a Dolores</em></h2>
+<div id="hall"></div></section>
+<div id="lb"><img alt=""></div>
+<script>
+const D={
+ "M": {
+  "corte": "2026-11-29",
+  "ultimo": "2026-12-02",
+  "inicio": "2026-10-23",
+  "dias_act": 27,
+  "dias_act_tot": 30,
+  "dias_cal": 38,
+  "dias_cal_tot": 41,
+  "act": 104,
+  "act_tot": 120,
+  "uds": 821,
+  "uds_tot": 936,
+  "pdv": 31,
+  "pdv_tot": 31,
+  "imp": 22,
+  "imp_tot": 23,
+  "ciu": 5,
+  "cad": 6,
+  "uds_oct": 79,
+  "uds_nov": 766,
+  "uds_dic": 91,
+  "base": 39.5,
+  "last": 283.0,
+  "crec": 616,
+  "upa_ini": 5.6,
+  "upa_fin": 9.8,
+  "out": 96,
+  "last_ex": 235.0,
+  "crec_ex": 495,
+  "outlier": {
+   "pdv": "SUPERMU POBLADO",
+   "fecha": "20 nov",
+   "uds": 96
+  }
+ },
+ "weeks": [
+  {
+   "lab": "23 oct – 25 oct",
+   "uds": 34,
+   "act": 5,
+   "dias": 3,
+   "pdv": 5,
+   "parcial": false,
+   "upa": 6.8,
+   "out": 0
+  },
+  {
+   "lab": "26 oct – 1 nov",
+   "uds": 45,
+   "act": 9,
+   "dias": 4,
+   "pdv": 7,
+   "parcial": false,
+   "upa": 5.0,
+   "out": 0
+  },
+  {
+   "lab": "2 nov – 8 nov",
+   "uds": 87,
+   "act": 17,
+   "dias": 4,
+   "pdv": 13,
+   "parcial": false,
+   "upa": 5.1,
+   "out": 0
+  },
+  {
+   "lab": "9 nov – 15 nov",
+   "uds": 89,
+   "act": 15,
+   "dias": 4,
+   "pdv": 13,
+   "parcial": false,
+   "upa": 5.9,
+   "out": 0
+  },
+  {
+   "lab": "16 nov – 22 nov",
+   "uds": 258,
+   "act": 23,
+   "dias": 5,
+   "pdv": 17,
+   "parcial": false,
+   "upa": 11.2,
+   "out": 96
+  },
+  {
+   "lab": "23 nov – 29 nov",
+   "uds": 308,
+   "act": 35,
+   "dias": 7,
+   "pdv": 15,
+   "parcial": false,
+   "upa": 8.8,
+   "out": 0
+  },
+  {
+   "lab": "30 nov – 2 dic",
+   "uds": 115,
+   "act": 16,
+   "dias": 3,
+   "pdv": 5,
+   "parcial": true,
+   "upa": 7.2,
+   "out": 0
+  }
+ ],
+ "daily": [
+  {
+   "f": "2026-10-23",
+   "lab": "23 oct",
+   "act": 0,
+   "uds": 11,
+   "pdv": 1,
+   "cum": 11,
+   "post": false
+  },
+  {
+   "f": "2026-10-24",
+   "lab": "24 oct",
+   "act": 2,
+   "uds": 9,
+   "pdv": 2,
+   "cum": 20,
+   "post": false
+  },
+  {
+   "f": "2026-10-25",
+   "lab": "25 oct",
+   "act": 3,
+   "uds": 14,
+   "pdv": 3,
+   "cum": 34,
+   "post": false
+  },
+  {
+   "f": "2026-10-28",
+   "lab": "28 oct",
+   "act": 3,
+   "uds": 11,
+   "pdv": 2,
+   "cum": 45,
+   "post": false
+  },
+  {
+   "f": "2026-10-29",
+   "lab": "29 oct",
+   "act": 2,
+   "uds": 10,
+   "pdv": 2,
+   "cum": 55,
+   "post": false
+  },
+  {
+   "f": "2026-10-30",
+   "lab": "30 oct",
+   "act": 3,
+   "uds": 16,
+   "pdv": 3,
+   "cum": 71,
+   "post": false
+  },
+  {
+   "f": "2026-10-31",
+   "lab": "31 oct",
+   "act": 1,
+   "uds": 8,
+   "pdv": 1,
+   "cum": 79,
+   "post": false
+  },
+  {
+   "f": "2026-11-04",
+   "lab": "4 nov",
+   "act": 6,
+   "uds": 43,
+   "pdv": 6,
+   "cum": 122,
+   "post": false
+  },
+  {
+   "f": "2026-11-05",
+   "lab": "5 nov",
+   "act": 6,
+   "uds": 23,
+   "pdv": 5,
+   "cum": 145,
+   "post": false
+  },
+  {
+   "f": "2026-11-06",
+   "lab": "6 nov",
+   "act": 4,
+   "uds": 13,
+   "pdv": 3,
+   "cum": 158,
+   "post": false
+  },
+  {
+   "f": "2026-11-07",
+   "lab": "7 nov",
+   "act": 1,
+   "uds": 8,
+   "pdv": 1,
+   "cum": 166,
+   "post": false
+  },
+  {
+   "f": "2026-11-11",
+   "lab": "11 nov",
+   "act": 4,
+   "uds": 25,
+   "pdv": 4,
+   "cum": 191,
+   "post": false
+  },
+  {
+   "f": "2026-11-12",
+   "lab": "12 nov",
+   "act": 5,
+   "uds": 23,
+   "pdv": 5,
+   "cum": 214,
+   "post": false
+  },
+  {
+   "f": "2026-11-13",
+   "lab": "13 nov",
+   "act": 4,
+   "uds": 30,
+   "pdv": 4,
+   "cum": 244,
+   "post": false
+  },
+  {
+   "f": "2026-11-14",
+   "lab": "14 nov",
+   "act": 2,
+   "uds": 11,
+   "pdv": 2,
+   "cum": 255,
+   "post": false
+  },
+  {
+   "f": "2026-11-18",
+   "lab": "18 nov",
+   "act": 5,
+   "uds": 35,
+   "pdv": 5,
+   "cum": 290,
+   "post": false
+  },
+  {
+   "f": "2026-11-19",
+   "lab": "19 nov",
+   "act": 7,
+   "uds": 29,
+   "pdv": 7,
+   "cum": 319,
+   "post": false
+  },
+  {
+   "f": "2026-11-20",
+   "lab": "20 nov",
+   "act": 2,
+   "uds": 101,
+   "pdv": 2,
+   "cum": 420,
+   "post": false
+  },
+  {
+   "f": "2026-11-21",
+   "lab": "21 nov",
+   "act": 7,
+   "uds": 64,
+   "pdv": 6,
+   "cum": 484,
+   "post": false
+  },
+  {
+   "f": "2026-11-22",
+   "lab": "22 nov",
+   "act": 2,
+   "uds": 29,
+   "pdv": 2,
+   "cum": 513,
+   "post": false
+  },
+  {
+   "f": "2026-11-23",
+   "lab": "23 nov",
+   "act": 3,
+   "uds": 29,
+   "pdv": 2,
+   "cum": 542,
+   "post": false
+  },
+  {
+   "f": "2026-11-24",
+   "lab": "24 nov",
+   "act": 1,
+   "uds": 14,
+   "pdv": 1,
+   "cum": 556,
+   "post": false
+  },
+  {
+   "f": "2026-11-25",
+   "lab": "25 nov",
+   "act": 7,
+   "uds": 54,
+   "pdv": 6,
+   "cum": 610,
+   "post": false
+  },
+  {
+   "f": "2026-11-26",
+   "lab": "26 nov",
+   "act": 10,
+   "uds": 67,
+   "pdv": 9,
+   "cum": 677,
+   "post": false
+  },
+  {
+   "f": "2026-11-27",
+   "lab": "27 nov",
+   "act": 7,
+   "uds": 56,
+   "pdv": 6,
+   "cum": 733,
+   "post": false
+  },
+  {
+   "f": "2026-11-28",
+   "lab": "28 nov",
+   "act": 4,
+   "uds": 51,
+   "pdv": 3,
+   "cum": 784,
+   "post": false
+  },
+  {
+   "f": "2026-11-29",
+   "lab": "29 nov",
+   "act": 3,
+   "uds": 37,
+   "pdv": 2,
+   "cum": 821,
+   "post": false
+  },
+  {
+   "f": "2026-11-30",
+   "lab": "30 nov",
+   "act": 4,
+   "uds": 24,
+   "pdv": 2,
+   "cum": 845,
+   "post": true
+  },
+  {
+   "f": "2026-12-01",
+   "lab": "1 dic",
+   "act": 4,
+   "uds": 29,
+   "pdv": 2,
+   "cum": 874,
+   "post": true
+  },
+  {
+   "f": "2026-12-02",
+   "lab": "2 dic",
+   "act": 8,
+   "uds": 62,
+   "pdv": 5,
+   "cum": 936,
+   "post": true
+  }
+ ],
+ "ciudad": [
+  {
+   "n": "Medellín",
+   "uds": 282,
+   "reg": 32,
+   "pdv": 11
+  },
+  {
+   "n": "Bogotá",
+   "uds": 258,
+   "reg": 31,
+   "pdv": 12
+  },
+  {
+   "n": "Pereira",
+   "uds": 141,
+   "reg": 14,
+   "pdv": 1
+  },
+  {
+   "n": "Barranquilla",
+   "uds": 85,
+   "reg": 17,
+   "pdv": 6
+  },
+  {
+   "n": "Cartagena",
+   "uds": 55,
+   "reg": 9,
+   "pdv": 1
+  }
+ ],
+ "cadena": [
+  {
+   "n": "PriceSmart",
+   "uds": 278,
+   "reg": 25,
+   "pdv": 2
+  },
+  {
+   "n": "Olímpica",
+   "uds": 160,
+   "reg": 30,
+   "pdv": 12
+  },
+  {
+   "n": "Éxito",
+   "uds": 131,
+   "reg": 18,
+   "pdv": 4
+  },
+  {
+   "n": "Supermu",
+   "uds": 119,
+   "reg": 4,
+   "pdv": 1
+  },
+  {
+   "n": "Carulla",
+   "uds": 105,
+   "reg": 20,
+   "pdv": 9
+  },
+  {
+   "n": "Euro",
+   "uds": 28,
+   "reg": 6,
+   "pdv": 3
+  }
+ ],
+ "ciudad_tot": [
+  {
+   "n": "Bogotá",
+   "uds": 310,
+   "reg": 38,
+   "pdv": 12
+  },
+  {
+   "n": "Medellín",
+   "uds": 282,
+   "reg": 32,
+   "pdv": 11
+  },
+  {
+   "n": "Pereira",
+   "uds": 188,
+   "reg": 20,
+   "pdv": 1
+  },
+  {
+   "n": "Barranquilla",
+   "uds": 88,
+   "reg": 18,
+   "pdv": 6
+  },
+  {
+   "n": "Cartagena",
+   "uds": 68,
+   "reg": 10,
+   "pdv": 1
+  }
+ ],
+ "cadena_tot": [
+  {
+   "n": "PriceSmart",
+   "uds": 367,
+   "reg": 37,
+   "pdv": 2
+  },
+  {
+   "n": "Olímpica",
+   "uds": 163,
+   "reg": 31,
+   "pdv": 12
+  },
+  {
+   "n": "Éxito",
+   "uds": 141,
+   "reg": 19,
+   "pdv": 4
+  },
+  {
+   "n": "Supermu",
+   "uds": 119,
+   "reg": 4,
+   "pdv": 1
+  },
+  {
+   "n": "Carulla",
+   "uds": 118,
+   "reg": 21,
+   "pdv": 9
+  },
+  {
+   "n": "Euro",
+   "uds": 28,
+   "reg": 6,
+   "pdv": 3
+  }
+ ],
+ "prod": {
+  "Sashimi": 142,
+  "Cubitos": 65,
+  "Filetes": 98,
+  "Hamburguesas": 201,
+  "Fajitas": 74,
+  "Carnitas": 189,
+  "Palomitas": 145,
+  "Langostinos": 14,
+  "Atún jalapeño": 1,
+  "Atún chipotle": 4,
+  "Atún arroz": 3
+ },
+ "prodC": {
+  "Sashimi": 141,
+  "Cubitos": 58,
+  "Filetes": 85,
+  "Hamburguesas": 197,
+  "Fajitas": 71,
+  "Carnitas": 136,
+  "Palomitas": 112,
+  "Langostinos": 13,
+  "Atún jalapeño": 1,
+  "Atún chipotle": 4,
+  "Atún arroz": 3
+ },
+ "pdvs": [
+  {
+   "c": "PriceSmart",
+   "p": "PriceSmart Pereira",
+   "ci": "Pereira",
+   "u": 141,
+   "r": 14
+  },
+  {
+   "c": "PriceSmart",
+   "p": "PriceSmart Chia",
+   "ci": "Bogotá",
+   "u": 137,
+   "r": 11
+  },
+  {
+   "c": "Supermu",
+   "p": "Supermu Poblado",
+   "ci": "Medellín",
+   "u": 119,
+   "r": 4
+  },
+  {
+   "c": "Carulla",
+   "p": "Carulla Castillo Grande",
+   "ci": "Cartagena",
+   "u": 55,
+   "r": 9
+  },
+  {
+   "c": "Éxito",
+   "p": "Exito Laureles",
+   "ci": "Medellín",
+   "u": 52,
+   "r": 7
+  },
+  {
+   "c": "Olímpica",
+   "p": "Sao 093 Cr 46",
+   "ci": "Barranquilla",
+   "u": 35,
+   "r": 6
+  },
+  {
+   "c": "Éxito",
+   "p": "Exito Envigado",
+   "ci": "Medellín",
+   "u": 34,
+   "r": 5
+  },
+  {
+   "c": "Olímpica",
+   "p": "Sto 340 San Lucas",
+   "ci": "Medellín",
+   "u": 27,
+   "r": 5
+  },
+  {
+   "c": "Éxito",
+   "p": "Exito Country",
+   "ci": "Bogotá",
+   "u": 25,
+   "r": 2
+  },
+  {
+   "c": "Éxito",
+   "p": "Exito La Colina",
+   "ci": "Bogotá",
+   "u": 20,
+   "r": 4
+  }
+ ],
+ "fotos": [
+  {
+   "f": "fotos/act_01.jpg",
+   "t": "Medellín · Sto 340 San Lucas",
+   "d": "6 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1793971395120-17939712270134126527337469247616.jpg"
+  },
+  {
+   "f": "fotos/act_02.jpg",
+   "t": "Bogotá · Sto 404 Santa Ana",
+   "d": "21 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795270828614-17952707211334995290630745176312.jpg"
+  },
+  {
+   "f": "fotos/act_03.jpg",
+   "t": "Bogotá · Sto 437 Hacienda Santa Barbara",
+   "d": "26 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795702499385-17957024360538230812912789499929.jpg"
+  },
+  {
+   "f": "fotos/act_04.jpg",
+   "t": "Bogotá · Carulla Alhambra",
+   "d": "5 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1793896094106-1793896041307691837347041108759.jpg"
+  },
+  {
+   "f": "fotos/act_05.jpg",
+   "t": "Medellín · Exito Laureles",
+   "d": "28 oct",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1793191866882-image.jpg"
+  },
+  {
+   "f": "fotos/act_06.jpg",
+   "t": "Medellín · Exito Envigado",
+   "d": "11 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1794407308432-17944072679832326017189174618610.jpg"
+  },
+  {
+   "f": "fotos/act_07.jpg",
+   "t": "Medellín · Euro Salomon",
+   "d": "12 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1794493367175-image.jpg"
+  },
+  {
+   "f": "fotos/act_08.jpg",
+   "t": "Medellín · Sto 340 San Lucas",
+   "d": "13 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1794574990112-image.jpg"
+  },
+  {
+   "f": "fotos/act_09.jpg",
+   "t": "Medellín · Carulla Llano Grande",
+   "d": "18 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795011246291-17950112021123576728066603079600.jpg"
+  },
+  {
+   "f": "fotos/act_10.jpg",
+   "t": "Medellín · Exito Laureles",
+   "d": "19 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795096836057-17950967895544739485388264724863.jpg"
+  },
+  {
+   "f": "fotos/act_11.jpg",
+   "t": "Medellín · Sto 340 San Lucas",
+   "d": "20 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795177848909-17951778323057578394313692634316.jpg"
+  },
+  {
+   "f": "fotos/act_12.jpg",
+   "t": "Medellín · Supermu Poblado",
+   "d": "25 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795614806724-17956147858348535160730768764251.jpg"
+  },
+  {
+   "f": "fotos/act_13.jpg",
+   "t": "Medellín · Exito Envigado",
+   "d": "26 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795705639651-17957055950004356088952979705711.jpg"
+  },
+  {
+   "f": "fotos/act_14.jpg",
+   "t": "Medellín · Sto 340 San Lucas",
+   "d": "27 nov",
+   "url": "https://datakomercialcc.s3.us-east-1.amazonaws.com/DataDoloresPremium/1795780960836-17957809327046222711583997286809.jpg"
+  }
+ ]
+};const M=D.M;const f=n=>Math.round(n).toLocaleString('es-CO');const $=i=>document.getElementById(i);
+const ST={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+$('c0').textContent='domingo 29 de noviembre de 2026';$('c1').textContent='2 de diciembre';
+// KPIs
+const K=[[f(M.dias_act),'días con activación',`de ${M.dias_cal} días de campaña (+${M.dias_act_tot-M.dias_act} al 2 dic)`],[f(M.uds),'unidades vendidas',`+${f(M.uds_tot-M.uds)} del 30 nov al 2 dic`],[f(M.act),'activaciones en punto de venta',`${f(M.pdv)} PDV · ${M.ciu} ciudades · ${M.cad} cadenas`],[f(M.imp),'impulsadoras en campo',`${M.act>0?(M.uds/M.act).toFixed(1):0} uds por activación`]];
+$('kpis').innerHTML=K.map(k=>`<div class="card kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('');
+$('oneliner').textContent=`la venta semanal pasó de ~${f(M.base)} a ~${f(M.last)} unidades (≈ ${(M.last/M.base).toFixed(1)}×), con ${M.cad} cadenas y ${M.ciu} ciudades activas.`;
+// Dias
+$('d_act').textContent=M.dias_act;$('d_txt').innerHTML=`Del 23 oct al 29 nov hubo <b>${M.dias_act}</b> días con al menos una activación, sobre ${M.dias_cal} días calendario. Hasta el 2 dic: <b>${M.dias_act_tot}</b> de ${M.dias_cal_tot}.`;
+const byd={};D.daily.forEach(d=>byd[d.f]=d);const cal=$('cal');let h=['L','M','M','J','V','S','D'].map(x=>`<div class="hd">${x}</div>`).join('');
+let d0=new Date('2026-10-23T12:00:00');let off=(d0.getDay()+6)%7;h+='<div style="background:none"></div>'.repeat(off);
+for(let i=0;i<M.dias_cal_tot;i++){const d=new Date(d0.getTime()+i*864e5);const k=d.toISOString().slice(0,10);const r=byd[k];let c='';if(r)c=r.uds>30?'a3':r.uds>10?'a2':'a';
+ if(k>M.corte)c+=' post';h+=`<div class="${c}">${d.getDate()}<b>${r?r.uds+' u':''}</b></div>`}
+cal.innerHTML=h;
+const meta=$('meta');meta.value=ST.get('meta')||'';function upM(){ST.set('meta',meta.value);const m=+meta.value;$('falta').innerHTML=m>0?(m>M.dias_act?`Faltan <b>${m-M.dias_act}</b> días de activación (${M.dias_act} de ${m} ejecutados · ${Math.round(M.dias_act/m*100)}% del plan).`:`Meta cumplida: ${M.dias_act} de ${m} días ejecutados.`):'Ingresa la meta de días del plan para ver cuántos faltan.'}meta.oninput=upM;upM();
+// Weekly chart
+(function(){const W=D.weeks,svg=$('wk'),w=640,hh=330,pl=40,pb=58,pt=26;const mx=Math.max(...W.map(x=>x.uds))*1.15;const bw=(w-pl)/W.length;let s='';
+for(let g=0;g<=4;g++){const y=pt+(hh-pt-pb)*(1-g/4);s+=`<line x1="${pl}" x2="${w}" y1="${y}" y2="${y}" stroke="#24356a" stroke-dasharray="3 4"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${Math.round(mx*g/4)}</text>`}
+W.forEach((x,i)=>{const bh=(hh-pt-pb)*x.uds/mx,xx=pl+i*bw+bw*.16,ww=bw*.68,y=hh-pb-bh;const oh=(hh-pt-pb)*x.out/mx;
+ s+=`<rect x="${xx}" y="${y}" width="${ww}" height="${bh}" rx="6" fill="${x.parcial?'#38d0e8':'#e0b341'}" opacity="${x.parcial?.75:1}"/>`;
+ if(x.out)s+=`<rect x="${xx}" y="${y}" width="${ww}" height="${oh}" rx="6" fill="#f59e0b" opacity=".55"/>`;
+ s+=`<text x="${xx+ww/2}" y="${y-7}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:13px">${x.uds}</text>`;
+ const p=x.lab.split(' – ');s+=`<text x="${xx+ww/2}" y="${hh-pb+16}" text-anchor="middle">${p[0]}</text><text x="${xx+ww/2}" y="${hh-pb+30}" text-anchor="middle">${p[1]}</text><text x="${xx+ww/2}" y="${hh-pb+46}" text-anchor="middle" style="fill:#38d0e8">${x.upa}/act.</text>`});
+s+=`<text x="${pl}" y="14" >Unidades por semana y uds por activación</text>`;svg.innerHTML=s})();
+$('gr').textContent='+'+f(M.crec)+'%';$('gr2').textContent=`Sin el registro atípico de Supermu: +${f(M.crec_ex)}%`;$('pa').textContent=M.upa_fin;$('pa0').textContent=M.upa_ini;$('mn').textContent=`${M.uds_oct} → ${f(M.uds_nov)}`;
+// bars
+function bars(id,arr,key,lab){const mx=Math.max(...arr.map(a=>a[key]));$(id).innerHTML=arr.map(a=>`<div class="bar"><span class="nm">${a[lab]}</span><span class="tr"><span class="fi" style="display:block;width:${a[key]/mx*100}%"></span></span><span class="nu">${f(a[key])}</span></div>`).join('')}
+bars('b_ciu',D.ciudad,'uds','n');bars('b_cad',D.cadena,'uds','n');
+bars('b_pro',Object.entries(D.prodC).filter(e=>e[1]>=10).sort((a,b)=>b[1]-a[1]).map(e=>({n:e[0],uds:e[1]})),'uds','n');
+$('t_pdv').innerHTML=D.pdvs.map(p=>`<tr><td>${p.c}</td><td>${p.p.replace('Pricesmart','PriceSmart')}</td><td>${p.ci}</td><td class="r"><b>${p.u}</b></td><td class="r">${p.r}</td></tr>`).join('');
+// photos
+$('ph').innerHTML=D.fotos.map(p=>`<figure><img loading="lazy" src="${p.f}" alt="${p.t}"><figcaption><b>${p.t}</b>${p.d}</figcaption></figure>`).join('');
+document.querySelectorAll('#ph img').forEach(i=>i.onclick=()=>{$('lb').querySelector('img').src=i.src;$('lb').classList.add('on')});$('lb').onclick=()=>$('lb').classList.remove('on');
+// inversion
+$('v_act').textContent=f(M.act);const ids=['i_tar','i_otr','i_ins','i_deg'];
+function upI(){ids.forEach(i=>ST.set(i,$(i).value));const [t,o,s,g]=ids.map(i=>+$(i).value||0);const ej=t*M.act+o,tot=ej+s+g;
+ if(!tot){$('v_res').innerHTML='Completa los valores para ver la inversión total.';$('v_upd').style.display='none';return}
+ const fm=n=>'$ '+f(n);$('v_res').innerHTML=`Ejecución: <b>${fm(ej)}</b> · Insumos + degustación: <b>${fm(s+g)}</b><br>Total invertido: <b>${fm(tot)}</b>`;
+ $('v_upd').style.display='block';$('v_upd').innerHTML=`Por unidad vendida: <b>${fm(tot/M.uds)}</b> · Por activación: <b>${fm(tot/M.act)}</b>`}
+ids.forEach(i=>{$(i).value=ST.get(i)||'';$(i).oninput=upI});upI();
+// findings
+$('hall').innerHTML=[
+['1. La campaña aceleró de forma clara',`De ~${f(M.base)} a ~${f(M.last)} unidades por semana (+${f(M.crec)}%; +${f(M.crec_ex)}% sin el registro atípico), con más activaciones por semana (de ${D.weeks[0].act} a ${D.weeks[5].act}) y mayor rendimiento por visita (${M.upa_ini} → ${M.upa_fin} uds).`,''],
+['2. Cobertura ampliada: 2 → 5 ciudades y 6 cadenas',`Se pasó de Barranquilla y Medellín en octubre a Bogotá, Cartagena y Pereira en noviembre. Bogotá y Medellín concentran ${Math.round((D.ciudad[0].uds+D.ciudad[1].uds)/M.uds*100)}% de la venta; PriceSmart es la cadena líder (${D.cadena[0].uds} uds).`,''],
+['3. Los productos de mayor tracción',`Hamburguesas, Carnitas, Sashimi y Palomitas lideran las unidades; Langostinos y los atunes de lata casi no rotan en activación.`,''],
+['Pendiente · dato atípico por validar',`Un solo registro (Supermu Poblado, 20 nov, 96 uds) pesa ${Math.round(96/M.uds*100)}% del acumulado. Conviene confirmarlo con la impulsadora antes de presentarlo como tendencia.`,'warn'],
+['Pendiente · meta de días e inversión',`El plan no registra cuántos días totales contempla ni los costos; ingrésalos en las secciones 1 y 4 (o en el Excel) para cerrar esas dos respuestas.`,'warn']
+].map(a=>`<div class="find ${a[2]}"><b>${a[0]}</b><p>${a[1]}</p></div>`).join('');
+// nav
+const secs=[...document.querySelectorAll('section')];const nav=$('nav');nav.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"></a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)[...nav.children].forEach((a,i)=>a.classList.toggle('on',secs[i]===e.target))}),{threshold:.5});secs.forEach(s=>io.observe(s));
+</script></body></html>
