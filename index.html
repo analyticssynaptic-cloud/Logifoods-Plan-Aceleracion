@@ -130,7 +130,7 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px" id="kpis"></div>
   <div id="msgs" style="background:#f1f5f9;border-radius:26px;padding:10px 22px"></div>
  </div>
- <div class="foot"><span>Corte: 29 nov 2026</span><span>2</span></div>
+ <div class="foot"><span>Corte: 29 nov 2026 · Datos completos de la vuelta en Google Sheet (botón <i class="fa-solid fa-table"></i>)</span><span>2</span></div>
 </section>
 
 <!-- 3 DIAS -->
@@ -271,9 +271,9 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
 </section>
 
 </div></div>
-<div id="ui"><span id="pg"></span><button id="bp" aria-label="Anterior">←</button><button id="bn" aria-label="Siguiente">→</button><button id="bf" aria-label="Pantalla completa">⛶</button></div>
+<div id="ui"><span id="pg"></span><button id="bp" aria-label="Anterior">←</button><button id="bn" aria-label="Siguiente">→</button><button id="bf" aria-label="Pantalla completa">⛶</button><button id="bd" aria-label="Ver datos" title="Ver todos los datos de la vuelta (Google Sheet)"><i class="fa-solid fa-table"></i></button></div>
 <button id="gear" title="Editar meta de días e inversión">⚙</button>
-<div id="edit"><h4>Datos para la reunión</h4><p>Se guardan en este navegador. Déjalos vacíos si aún no están confirmados.</p>
+<div id="edit"><h4>Datos para la reunión</h4><p id="sync">Conectando con el Google Sheet…</p><p>Lo ideal es escribirlos en la hoja <b>Config</b> del Sheet. Lo que pongas aquí solo se guarda en este navegador y aplica si el Sheet no tiene valor.</p><a href="#" id="opensheet" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:6px;color:#1e40af;font-weight:700"><i class="fa-solid fa-table"></i> Abrir Google Sheet de la vuelta</a>
  <label>Meta total de días de activación del plan</label><input type="number" id="e_meta">
  <label>Tarifa por activación / jornada (COP)</label><input type="number" id="e_tar">
  <label>Otros costos de ejecución (COP)</label><input type="number" id="e_otr">
@@ -288,7 +288,17 @@ const NS='http://www.w3.org/2000/svg';
 /* tooltip */
 const tip=$('tip');document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.innerHTML=t.dataset.tip;tip.style.opacity=1;let x=e.clientX+16,y=e.clientY+16;if(x+290>innerWidth)x=e.clientX-290;tip.style.left=x+'px';tip.style.top=y+'px'});
 /* config */
-const cfg=()=>{const g=(k,d)=>{const v=ST.get(k);return v!==null&&v!==''?+v:(d??null)};return{meta:g('e_meta',D.cfg.meta_dias),tar:g('e_tar',D.cfg.tarifa),otr:g('e_otr',D.cfg.otros),ins:g('e_ins',D.cfg.insumos),deg:g('e_deg',D.cfg.degustacion)}};
+const SHEET_ID='1pgMwLTJ8qwt-7oZskle-RYAhxzNASEtO-HjtJ-mYSWc';const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit';
+const CFG_CSV='';/* opcional: enlace "Publicar en la web" de la hoja Config en CSV */
+let RC={};const RK={e_meta:'meta_dias',e_tar:'tarifa',e_otr:'otros',e_ins:'insumos',e_deg:'degustacion'};
+function parseCSV(s){return s.trim().split(/\r?\n/).map(l=>{const o=[];let c='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o})}
+async function loadSheet(){const url=CFG_CSV||`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Config`;
+ try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;const tx=await r.text();if(tx.trim().startsWith('<'))throw 0;
+  parseCSV(tx).slice(1).forEach(([k,v])=>{const n=parseFloat(String(v||'').replace(/[^0-9.,-]/g,'').replace(/\./g,'').replace(',','.'));if(k&&!isNaN(n))RC[k.trim()]=n});
+  $('sync').innerHTML='<i class="fa-solid fa-circle-check" style="color:#059669"></i> Conectado al Google Sheet (hoja Config)';}
+ catch(e){$('sync').innerHTML='<i class="fa-solid fa-circle-exclamation" style="color:#d97706"></i> Sin acceso al Google Sheet: se usan los valores guardados aquí';}
+ renderDias();renderInv()}
+const cfg=()=>{const g=(k,d)=>{if(RC[RK[k]]!=null)return RC[RK[k]];const v=ST.get(k);return v!==null&&v!==''?+v:(d??null)};return{meta:g('e_meta',D.cfg.meta_dias),tar:g('e_tar',D.cfg.tarifa),otr:g('e_otr',D.cfg.otros),ins:g('e_ins',D.cfg.insumos),deg:g('e_deg',D.cfg.degustacion)}};
 ['e_meta','e_tar','e_otr','e_ins','e_deg'].forEach(k=>{$(k).value=ST.get(k)??'';$(k).oninput=()=>{ST.set(k,$(k).value);renderDias();renderInv()}});
 $('gear').onclick=()=>$('edit').classList.toggle('on');
 
@@ -414,6 +424,7 @@ const NX=['Concentrar jornadas en PriceSmart y Éxito, y en viernes y sábado, d
 $('next').innerHTML='<div style="color:#8C97B8;font-size:14px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:8px">Próximos pasos</div>'+NX.map(t=>`<div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #1e3a8a;font-size:17px;color:#E4E9F7;line-height:1.4"><span style="color:#93c5fd">→</span><span>${t}</span></div>`).join('');
 $('proy').innerHTML=`≈ ${f(M.proy)}<small style="color:#8C97B8"> uds</small>`;$('proyt').textContent=`Acumulado estimado si se mantiene el ritmo reciente (~${f(M.rate_ex)} uds/semana, sin compras puntuales) del 3 al 31 de diciembre.`;
 
+$('bd').onclick=()=>window.open(SHEET_URL,'_blank','noopener');$('opensheet').href=SHEET_URL;loadSheet();
 /* NAV */
 const S=[...document.querySelectorAll('.slide')];let cur=0;const FOTO=S.findIndex(s=>s.querySelector('#car'));
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j==cur));$('pg').textContent=`${cur+1} / ${S.length}`;$('bar').style.width=((cur+1)/S.length*100)+'%';history.replaceState(null,'','#'+(cur+1));if(cur==FOTO)auto()}
