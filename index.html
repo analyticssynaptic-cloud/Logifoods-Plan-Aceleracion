@@ -105,6 +105,15 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
 .hbar.hl .f{background:linear-gradient(90deg,#0891b2,#22d3ee)}.hbar.sx .f{background:#cbd5e1}.hbar .f{background:linear-gradient(90deg,#1e3a8a,#2563eb)}
 .cover-mos:after{background:linear-gradient(90deg,#0f172a 0%,rgba(15,23,42,.75) 25%,rgba(30,64,175,.25) 60%,transparent 100%)}
 @media print{html,body{overflow:visible;background:#fff}#vp{position:static;display:block}#stage{transform:none!important}.slide{position:relative;opacity:1;transform:none;page-break-after:always}#ui,#gear,#bar{display:none}}
+/* novedades */
+.car2{flex:none;height:536px}.car2:after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(transparent,#000c);pointer-events:none}.car2 .cap,.car2 .cnt{z-index:2}.car2 .main img{max-width:86%}.car2 .cap{max-width:70%;left:28px;bottom:24px}.car2 .cap .t{font-size:26px}.car2 .cnt{right:28px;bottom:26px;font-size:24px}
+.car2 .tag{position:absolute;left:28px;top:24px;padding:7px 14px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.chip{display:inline-block;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ch-r{background:#fee2e2;color:#b91c1c}.ch-a{background:#fef3c7;color:#b45309}.ch-g{background:#dcfce7;color:#15803d}.ch-b{background:#e0f2fe;color:#0369a1}
+.nv{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}.nv:last-child{border:0}
+.nv i{font-size:17px;margin-top:3px;text-align:center}.nv b{font-size:15px;display:block}.nv p{font-size:12.5px;color:#64748b;line-height:1.35;margin-top:1px}
+.inv3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.inv3>div{border-radius:16px;padding:10px 14px;background:#f8fafc;border:1px solid var(--line)}
+.inv3 .n{font-size:34px;font-weight:800;line-height:1;color:#1e40af}.inv3 .z .n{color:#dc2626}.inv3 .l{font-size:13px;color:#475569;margin-top:4px;font-weight:600}
 </style></head><body>
 <div id="bar"></div>
 <div id="vp"><div id="stage">
@@ -243,6 +252,26 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
  <div class="thumbs" id="thumbs"></div>
 </section>
 
+<!-- 10b NOVEDADES -->
+<section class="slide" style="padding-bottom:60px">
+ <div class="eyebrow">3 · Novedades de la primera ronda</div>
+ <h2 style="margin-bottom:18px">PriceSmart Pereira: <em>lo que encontramos al llegar</em></h2>
+ <div class="body" style="grid-template-columns:1.25fr 1fr;gap:22px">
+  <div style="display:flex;flex-direction:column;min-height:0">
+   <div class="car car2" id="car2"><div class="bg" id="car2-bg"></div><div class="main"><img id="car2-img" alt=""></div><div class="tag" id="car2-tag"></div>
+    <div class="cap"><div class="t" id="car2-t"></div><div class="s" id="car2-s"></div></div><div class="cnt" id="car2-c"></div>
+    <button class="arr prev" id="car2-p" aria-label="Foto anterior">‹</button><button class="arr next" id="car2-n" aria-label="Foto siguiente">›</button></div>
+   <div class="thumbs" id="thumbs2"></div>
+  </div>
+  <div style="display:grid;gap:16px;align-content:start">
+   <div class="card" style="padding:16px 22px"><h3>Inventario inicial para la venta · 20 nov</h3><div class="inv3"><div><div class="n">180</div><div class="l">Carnitas</div></div><div><div class="n">93</div><div class="l">Palomitas</div></div><div class="z"><div class="n">0</div><div class="l">Fajitas: no llegaron</div></div></div>
+    <div class="note" style="margin-top:8px">Todo llegó en una sola estiba. Tres cajas llegaron con solo 11 unidades. Recibo confirma Fajitas en cero en físico y en sistema.</div></div>
+   <div class="card" style="padding:12px 22px" id="nvl"></div>
+  </div>
+ </div>
+ <div class="foot"><span>Registro del equipo en tienda · PriceSmart Pereira, 20–21 nov 2026</span><span>11</span></div>
+</section>
+
 <!-- 11 INVERSION -->
 <section class="slide">
  <div class="eyebrow">4 · Inversión</div>
@@ -254,7 +283,7 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
    <div class="card" id="inve"></div>
   </div>
  </div>
- <div class="foot"><span>Ejecución = jornadas de impulsadora + costos operativos · Insumos = material y producto de degustación</span><span>11</span></div>
+ <div class="foot"><span>Ejecución = jornadas de impulsadora + costos operativos · Insumos = material y producto de degustación</span><span>12</span></div>
 </section>
 
 <!-- 12 CIERRE -->
@@ -267,7 +296,7 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
    <div style="margin-top:26px;border:1px solid #1e3a8a;border-radius:18px;padding:22px 26px"><div style="color:#8C97B8;font-size:14px;text-transform:uppercase;letter-spacing:.12em;font-weight:700">Proyección al 31 de diciembre</div>
     <div class="kv" style="color:#22d3ee;margin-top:10px" id="proy"></div><div class="kl" style="color:#C8D0E6" id="proyt"></div></div></div>
  </div>
- <div class="foot"><span class="brand" style="font-size:20px">LOGI <span>FOODS</span></span><span>12</span></div>
+ <div class="foot"><span class="brand" style="font-size:20px">LOGI <span>FOODS</span></span><span>13</span></div>
 </section>
 
 </div></div>
@@ -409,6 +438,37 @@ $('car-p').onclick=e=>{e.stopPropagation();show(ci-1);auto()};$('car-n').onclick
 $('thumbs').onclick=e=>{const i=e.target.dataset.i;if(i!=null){show(+i);auto()}};$('car').onmouseenter=()=>clearInterval(timer);$('car').onmouseleave=auto;
 show(0);
 
+/* NOVEDADES */
+const NF=[
+ {f:'fotos/novedades/nov_01.jpg',t:'Roadshow armado y nevera surtida',s:'21 nov · 8:08 a.m.',k:'Resuelto',c:'#16a34a'},
+ {f:'fotos/novedades/nov_02.jpg',t:'Bolsa de Carnitas con cortadura',s:'21 nov · 7:57 a.m. · se compra para degustación',k:'Producto',c:'#d97706'},
+ {f:'fotos/novedades/nov_03.jpg',t:'Mueble: vinilo y base golpeados',s:'21 nov · 7:02 a.m.',k:'Mueble',c:'#dc2626'},
+ {f:'fotos/novedades/nov_04.jpg',t:'Mueble: borde superior despegado',s:'21 nov · 7:02 a.m.',k:'Mueble',c:'#dc2626'},
+ {f:'fotos/novedades/nov_05.jpg',t:'Mueble: vinilo rayado junto al logo',s:'21 nov · 7:03 a.m.',k:'Mueble',c:'#dc2626'},
+ {f:'fotos/novedades/nov_06.jpg',t:'Bisagra de la puerta floja',s:'21 nov',k:'Mueble',c:'#dc2626'},
+ {f:'fotos/novedades/nov_07.jpg',t:'Bisagra desprendida de la madera',s:'21 nov',k:'Mueble',c:'#dc2626'},
+ {f:'fotos/novedades/nov_08.jpg',t:'Llaves del mueble entregadas',s:'21 nov · 7:20 a.m.',k:'Control',c:'#0369a1'},
+ {f:'fotos/novedades/nov_09.jpg',t:'Rollos de rótulos de trazabilidad',s:'21 nov · 7:11 a.m. · sin bolsas ni stickers de dúos',k:'Insumos',c:'#d97706'},
+ {f:'fotos/novedades/nov_10.jpg',t:'Avisos en acrílico Logi Foods',s:'21 nov · 7:17 a.m. · uno de los avisos está malo',k:'Material POP',c:'#d97706'}];
+const NV=[
+ ['fa-box-open','#dc2626','Fajitas no llegaron','En cero en recibo y en sistema.','ch-r','Crítico'],
+ ['fa-utensils','#dc2626','Insumos de degustación en cero','Frijoles, tostadas, chipotle, nachos, tortillas, guacamole y quesos.','ch-r','Crítico'],
+ ['fa-screwdriver-wrench','#d97706','Mueble y nevera llegaron golpeados','Mueble: vinilo desprendido y bisagras sueltas. Nevera: rejilla doblada y golpes en lateral. Acrílico rayado; caja de la sartén rota.','ch-a','Reparar'],
+ ['fa-tags','#d97706','Faltan bolsas, stickers de dúos, gorras y delantales','Además, un aviso en mal estado.','ch-a','Pendiente'],
+ ['fa-scissors','#0369a1','Bolsa de Carnitas cortada','No se usaron tijeras ni bisturí en el conteo. Se compra para degustación.','ch-b','Gestionado'],
+ ['fa-store','#16a34a','Roadshow armado','El 20 nov no se permitió montar; listo el 21. Paneles y pendón de Chía enviados.','ch-g','Resuelto']];
+$('nvl').innerHTML='<h3 style="margin-bottom:2px">Novedades y estado</h3>'+NV.map(n=>`<div class="nv"><i class="fa-solid ${n[0]}" style="color:${n[1]}"></i><div><b>${n[2]}</b><p>${n[3]}</p></div><span class="chip ${n[4]}">${n[5]}</span></div>`).join('');
+let ci2=0,timer2;
+$('thumbs2').innerHTML=NF.map((p,i)=>`<img src="${p.f}" data-i="${i}" alt="${p.t}" style="width:74px;height:74px">`).join('');
+function show2(i){ci2=(i+NF.length)%NF.length;const p=NF[ci2];const im=$('car2-img');im.style.opacity=0;setTimeout(()=>{im.src=p.f;im.onload=()=>im.style.opacity=1},180);
+ $('car2-bg').style.backgroundImage=`url('${p.f}')`;$('car2-t').textContent=p.t;$('car2-s').textContent=p.s;const tg=$('car2-tag');tg.textContent=p.k;tg.style.background=p.c;
+ $('car2-c').innerHTML=`${String(ci2+1).padStart(2,'0')}<small> / ${String(NF.length).padStart(2,'0')}</small>`;
+ document.querySelectorAll('#thumbs2 img').forEach((t,j)=>t.classList.toggle('on',j==ci2))}
+function auto2(){clearInterval(timer2);timer2=setInterval(()=>{if(cur==NOV)show2(ci2+1)},4500)}
+$('car2-p').onclick=e=>{e.stopPropagation();show2(ci2-1);auto2()};$('car2-n').onclick=e=>{e.stopPropagation();show2(ci2+1);auto2()};
+$('thumbs2').onclick=e=>{const i=e.target.dataset.i;if(i!=null){show2(+i);auto2()}};$('car2').onmouseenter=()=>clearInterval(timer2);$('car2').onmouseleave=auto2;
+show2(0);
+
 /* INVERSION */
 function renderInv(){const c=cfg();const ej=c.tar!=null?c.tar*M.act+(c.otr||0):null,ins=(c.ins!=null||c.deg!=null)?(c.ins||0)+(c.deg||0):null;const tot=(ej!=null||ins!=null)?(ej||0)+(ins||0):null;
  const row=(n,v,s,hl)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)"><div><div style="font-size:19px;font-weight:700">${n}</div><div style="color:#64748b;font-size:14px;margin-top:4px">${s}</div></div><div class="kv" style="font-size:${hl?52:40}px;${hl?'color:#06b6d4':''}">${v!=null?cop(v):'<span style="color:#cbd5e1">—</span>'}</div></div>`;
@@ -426,8 +486,8 @@ $('proy').innerHTML=`≈ ${f(M.proy)}<small style="color:#8C97B8"> uds</small>`;
 
 $('bd').onclick=()=>window.open(SHEET_URL,'_blank','noopener');$('opensheet').href=SHEET_URL;loadSheet();
 /* NAV */
-const S=[...document.querySelectorAll('.slide')];let cur=0;const FOTO=S.findIndex(s=>s.querySelector('#car'));
-function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j==cur));$('pg').textContent=`${cur+1} / ${S.length}`;$('bar').style.width=((cur+1)/S.length*100)+'%';history.replaceState(null,'','#'+(cur+1));if(cur==FOTO)auto()}
+const S=[...document.querySelectorAll('.slide')];let cur=0;const FOTO=S.findIndex(s=>s.querySelector('#car'));const NOV=S.findIndex(s=>s.querySelector('#car2'));
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j==cur));$('pg').textContent=`${cur+1} / ${S.length}`;$('bar').style.width=((cur+1)/S.length*100)+'%';history.replaceState(null,'','#'+(cur+1));if(cur==FOTO)auto();if(cur==NOV)auto2()}
 $('bp').onclick=()=>go(cur-1);$('bn').onclick=()=>go(cur+1);$('bf').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1);else if(e.key=='f')$('bf').click()});
 let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){if(e.target.closest('#car'))show(ci+(dx<0?1:-1));else go(cur+(dx<0?1:-1))}tx=null});
