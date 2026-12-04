@@ -114,6 +114,17 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
 .nv i{font-size:17px;margin-top:3px;text-align:center}.nv b{font-size:15px;display:block}.nv p{font-size:12.5px;color:#64748b;line-height:1.35;margin-top:1px}
 .inv3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.inv3>div{border-radius:16px;padding:10px 14px;background:#f8fafc;border:1px solid var(--line)}
 .inv3 .n{font-size:34px;font-weight:800;line-height:1;color:#1e40af}.inv3 .z .n{color:#dc2626}.inv3 .l{font-size:13px;color:#475569;margin-top:4px;font-weight:600}
+.hk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:12px}
+.hk>div{border-radius:18px;padding:9px 18px;background:#fff;border:1px solid var(--line);display:flex;gap:14px;align-items:center;box-shadow:0 14px 30px -22px rgba(15,23,42,.25)}
+.hk .n{font-size:32px;font-weight:800;line-height:1;letter-spacing:-.03em}.hk .l{font-size:13.5px;color:#475569;line-height:1.3}
+.ht{background:#fff;border:1px solid var(--line);border-radius:22px;padding:4px 20px;box-shadow:0 25px 50px -24px rgba(15,23,42,.18)}
+.hh,.hr{display:grid;grid-template-columns:118px 1.15fr 1.3fr 1.1fr 1.05fr;gap:16px;align-items:start}
+.hh{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:800;padding:8px 0 6px;border-bottom:2px solid var(--line)}
+.hr{padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:#475569;line-height:1.28}.hr:last-child{border:0}
+.hr b{display:block;color:#0f172a;font-size:14.2px;line-height:1.25}.hr .k{font-size:10px;color:#94a3b8;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+.hr .ac{color:#1e3a8a;font-weight:600}
+.it th{font-size:10.5px;padding:7px 6px}.it td{padding:8px 6px;font-size:15px}
+.vx{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:#475569;line-height:1.35}.vx:last-child{border:0}.vx b{color:#0f172a}
 </style></head><body>
 <div id="bar"></div>
 <div id="vp"><div id="stage">
@@ -252,10 +263,19 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
  <div class="thumbs" id="thumbs"></div>
 </section>
 
-<!-- 10b NOVEDADES -->
+<!-- 10b HALLAZGOS -->
+<section class="slide" style="padding-bottom:56px">
+ <div class="eyebrow">3 · Hallazgos de la primera ronda · PriceSmart Pereira</div>
+ <h2 style="margin-bottom:10px">Lo que encontramos y <em>lo que hay que resolver</em></h2>
+ <div class="hk" id="hk"></div>
+ <div class="ht"><div class="hh"><span>Prioridad</span><span>Hallazgo</span><span>Evidencia y validación</span><span>Impacto</span><span>Acción requerida</span></div><div id="hl"></div></div>
+ <div class="foot"><span>Fuente: reporte del equipo en tienda 20–21 nov, registro fotográfico y ventas reportadas 21 nov – 2 dic</span><span>11</span></div>
+</section>
+
+<!-- 10c EVIDENCIA -->
 <section class="slide" style="padding-bottom:60px">
- <div class="eyebrow">3 · Novedades de la primera ronda</div>
- <h2 style="margin-bottom:18px">PriceSmart Pereira: <em>lo que encontramos al llegar</em></h2>
+ <div class="eyebrow">3 · Evidencia y validación</div>
+ <h2 style="margin-bottom:18px">PriceSmart Pereira: <em>registro y cruce con los datos</em></h2>
  <div class="body" style="grid-template-columns:1.25fr 1fr;gap:22px">
   <div style="display:flex;flex-direction:column;min-height:0">
    <div class="car car2" id="car2"><div class="bg" id="car2-bg"></div><div class="main"><img id="car2-img" alt=""></div><div class="tag" id="car2-tag"></div>
@@ -264,12 +284,13 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
    <div class="thumbs" id="thumbs2"></div>
   </div>
   <div style="display:grid;gap:16px;align-content:start">
-   <div class="card" style="padding:16px 22px"><h3>Inventario inicial para la venta · 20 nov</h3><div class="inv3"><div><div class="n">180</div><div class="l">Carnitas</div></div><div><div class="n">93</div><div class="l">Palomitas</div></div><div class="z"><div class="n">0</div><div class="l">Fajitas: no llegaron</div></div></div>
-    <div class="note" style="margin-top:8px">Todo llegó en una sola estiba. Tres cajas llegaron con solo 11 unidades. Recibo confirma Fajitas en cero en físico y en sistema.</div></div>
-   <div class="card" style="padding:12px 22px" id="nvl"></div>
+   <div class="card" style="padding:16px 22px"><h3>Inventario inicial vs. venta · al 2 dic</h3>
+    <table class="it"><thead><tr><th>Producto</th><th class="r">Recibido 20 nov</th><th class="r">Vendido</th><th class="r">Saldo teórico</th><th class="r">Cobertura</th></tr></thead><tbody id="invt"></tbody></table>
+    <div class="note" style="margin-top:8px">Todo llegó en una sola estiba; tres cajas llegaron con solo 11 unidades. Saldo teórico = recibido – vendido – 1 bolsa de Carnitas para degustación. Cobertura al ritmo de los últimos 7 días.</div></div>
+   <div class="card" style="padding:14px 22px"><h3 style="margin-bottom:4px">Validación del reporte</h3><div id="valx"></div></div>
   </div>
  </div>
- <div class="foot"><span>Registro del equipo en tienda · PriceSmart Pereira, 20–21 nov 2026</span><span>11</span></div>
+ <div class="foot"><span>Registro del equipo en tienda · PriceSmart Pereira, 20–21 nov 2026</span><span>12</span></div>
 </section>
 
 <!-- 11 INVERSION -->
@@ -283,7 +304,7 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
    <div class="card" id="inve"></div>
   </div>
  </div>
- <div class="foot"><span>Ejecución = jornadas de impulsadora + costos operativos · Insumos = material y producto de degustación</span><span>12</span></div>
+ <div class="foot"><span>Ejecución = jornadas de impulsadora + costos operativos · Insumos = material y producto de degustación</span><span>13</span></div>
 </section>
 
 <!-- 12 CIERRE -->
@@ -296,7 +317,7 @@ h2 em,h1 em{color:var(--gold)}.dark h2 em,.dark h1 em{color:var(--cy)}
    <div style="margin-top:26px;border:1px solid #1e3a8a;border-radius:18px;padding:22px 26px"><div style="color:#8C97B8;font-size:14px;text-transform:uppercase;letter-spacing:.12em;font-weight:700">Proyección al 31 de diciembre</div>
     <div class="kv" style="color:#22d3ee;margin-top:10px" id="proy"></div><div class="kl" style="color:#C8D0E6" id="proyt"></div></div></div>
  </div>
- <div class="foot"><span class="brand" style="font-size:20px">LOGI <span>FOODS</span></span><span>13</span></div>
+ <div class="foot"><span class="brand" style="font-size:20px">LOGI <span>FOODS</span></span><span>14</span></div>
 </section>
 
 </div></div>
@@ -450,14 +471,23 @@ const NF=[
  {f:'fotos/novedades/nov_08.jpg',t:'Llaves del mueble entregadas',s:'21 nov · 7:20 a.m.',k:'Control',c:'#0369a1'},
  {f:'fotos/novedades/nov_09.jpg',t:'Rollos de rótulos de trazabilidad',s:'21 nov · 7:11 a.m. · sin bolsas ni stickers de dúos',k:'Insumos',c:'#d97706'},
  {f:'fotos/novedades/nov_10.jpg',t:'Avisos en acrílico Logi Foods',s:'21 nov · 7:17 a.m. · uno de los avisos está malo',k:'Material POP',c:'#d97706'}];
-const NV=[
- ['fa-box-open','#dc2626','Fajitas no llegaron','En cero en recibo y en sistema.','ch-r','Crítico'],
- ['fa-utensils','#dc2626','Insumos de degustación en cero','Frijoles, tostadas, chipotle, nachos, tortillas, guacamole y quesos.','ch-r','Crítico'],
- ['fa-screwdriver-wrench','#d97706','Mueble y nevera llegaron golpeados','Bisagras con la rosca rodada: los tornillos no agarran, ni con los que prestó PriceSmart. Se requiere enviar un técnico. Nevera con rejilla doblada; acrílico rayado.','ch-r','Requiere técnico'],
- ['fa-tags','#d97706','Faltan bolsas, stickers de dúos, gorras y delantales','Además, un aviso en mal estado.','ch-a','Pendiente'],
- ['fa-scissors','#0369a1','Bolsa de Carnitas cortada','No se usaron tijeras ni bisturí en el conteo. Se compra para degustación.','ch-b','Gestionado'],
- ['fa-store','#16a34a','Roadshow armado','El 20 nov no se permitió montar; listo el 21. Paneles y pendón de Chía enviados.','ch-g','Resuelto']];
-$('nvl').innerHTML='<h3 style="margin-bottom:2px">Novedades y estado</h3>'+NV.map(n=>`<div class="nv"><i class="fa-solid ${n[0]}" style="color:${n[1]}"></i><div><b>${n[2]}</b><p>${n[3]}</p></div><span class="chip ${n[4]}">${n[5]}</span></div>`).join('');
+const HK=[['1','día perdido: el 20 nov no se permitió montar','#d97706'],['0','Fajitas recibidas (en Chía son el 31% de la venta)','#dc2626'],['≈4','días de Palomitas en inventario al 2 dic','#dc2626'],['9','hallazgos: 4 críticos, 3 por resolver, 2 cerrados','#1e40af']];
+$('hk').innerHTML=HK.map(k=>`<div><div class="n" style="color:${k[2]}">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('');
+const HL=[
+ ['ch-r','Crítico','Producto','Fajitas no llegaron','Recibo y sistema en cero. Desde el 22 nov no hay ninguna venta de Fajitas en el reporte.','En PriceSmart Chía las Fajitas son el 31% de la venta: se estiman ≈80 uds no vendidas en Pereira.','Despachar Fajitas a Pereira.'],
+ ['ch-r','Crítico','Inventario','Saldo bajo de Palomitas y Carnitas','Recibido: 180 Carnitas y 93 Palomitas. Vendido al 2 dic: 106 y 72.','Palomitas se agota hacia el 6 dic; Carnitas hacia el 8–9 dic.','Reabastecer esta semana.'],
+ ['ch-r','Crítico','Degustación','Insumos de degustación en cero','Inventario del 20 nov: frijoles, tostadas, chipotle, nachos, tortillas, guacamole y quesos en 0.','La degustación sale sin acompañamientos; pierde fuerza de conversión.','Enviar kit de degustación.'],
+ ['ch-r','Crítico','Mueble y equipos','Mueble sin reparación posible en tienda','Bisagras con la rosca rodada: los tornillos no agarran, ni los que prestó PriceSmart. Puerta descuadrada y vinilo desprendido.','PriceSmart pide enviar a alguien que lo arregle. Afecta la imagen del punto.','Enviar técnico.'],
+ ['ch-a','Por resolver','Equipos','Nevera, acrílico y sartén con daños','Nevera con golpes y rejilla doblada; acrílico rayado; caja de la sartén rota (la sartén funciona).','Desgaste visible del material de la marca.','Revisar y reponer en la próxima ronda.'],
+ ['ch-a','Por resolver','Material','Faltan bolsas, stickers de dúos, gorras y delantales','Inventario de implementos: gorras 0, delantales 0. Un aviso en mal estado.','Sin dúos armados y dotación incompleta del equipo.','Enviar material y dotación.'],
+ ['ch-a','Por resolver','Registro','Venta de Fajitas sin producto','El 21 nov se reportaron 10 Fajitas vendidas, pero no llegaron Fajitas.','Probable error de digitación (Carnitas). Afecta el saldo de inventario.','Corregir el registro y reforzar la captura.'],
+ ['ch-b','Cerrado','Producto','Bolsa de Carnitas con cortadura','En el conteo no se usaron tijeras ni bisturí: el daño viene del transporte o del origen.','1 unidad fuera de la venta.','Se compró para degustación.'],
+ ['ch-g','Cerrado','Montaje','Roadshow y material de Chía','El 20 nov no se permitió montar. Primer ingreso registrado: 21 nov, 6:30 a.m. El pendón y los paneles de Chía llegaron a Pereira.','Un día de activación perdido.','Roadshow armado el 21; material de Chía ya enviado.']];
+$('hl').innerHTML=HL.map(h=>`<div class="hr"><div><span class="chip ${h[0]}">${h[1]}</span><div class="k">${h[2]}</div></div><div><b>${h[3]}</b></div><div>${h[4]}</div><div>${h[5]}</div><div class="ac">${h[6]}</div></div>`).join('');
+const IV=[['Carnitas',180,106,'63–73','6–7 días'],['Palomitas',93,72,'21','≈4 días'],['Fajitas',0,'10*','—','Sin producto']];
+$('invt').innerHTML=IV.map(r=>`<tr><td><b>${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r"><b style="color:${r[0]=='Carnitas'?'#0f172a':'#dc2626'}">${r[3]}</b></td><td class="r">${r[4]}</td></tr>`).join('');
+const VX=[['fa-circle-check','#16a34a','<b>Día 1 perdido, confirmado.</b> El primer ingreso a PriceSmart Pereira es del 21 nov a las 6:30 a.m.'],['fa-circle-check','#16a34a','<b>Sin Fajitas, confirmado.</b> Desde el 22 nov ninguna jornada reporta venta de Fajitas.'],['fa-triangle-exclamation','#d97706','<b>*Inconsistencia.</b> El 21 nov se registraron 10 Fajitas vendidas sin producto; por eso Carnitas queda en un rango de 63 a 73.'],['fa-circle-info','#0369a1','<b>No verificable con datos:</b> insumos, mueble y material; se soportan en el reporte y las fotos.']];
+$('valx').innerHTML=VX.map(v=>`<div class="vx"><i class="fa-solid ${v[0]}" style="color:${v[1]};margin-top:3px"></i><div>${v[2]}</div></div>`).join('');
 let ci2=0,timer2;
 $('thumbs2').innerHTML=NF.map((p,i)=>`<img src="${p.f}" data-i="${i}" alt="${p.t}" style="width:74px;height:74px">`).join('');
 function show2(i){ci2=(i+NF.length)%NF.length;const p=NF[ci2];const im=$('car2-img');im.style.opacity=0;setTimeout(()=>{im.src=p.f;im.onload=()=>im.style.opacity=1},180);
@@ -480,7 +510,7 @@ renderInv();
 /* CIERRE */
 const CC=[['La activación funciona',`Venta semanal ×${f1(M.last/M.base)} y más unidades por visita a medida que el equipo madura en piso.`],['Escala con control',`${M.pdv} PDV y ${M.ciu} ciudades con registro de ingreso, foto y venta en cada jornada.`],['El consumidor valida la marca',`${D.enc.top}% de satisfacción alta. "Delicioso", "calidad" y "sabor" son las palabras que más usa.`],['La canasta se amplía',`De ${D.mix_n.oct} a ${D.mix_n.nov} referencias con venta; Carnitas, Palomitas y Fajitas ya son ${Math.round(['Carnitas','Palomitas','Fajitas'].reduce((s,n)=>s+((D.mix.find(m=>m.p==n)||{nov:0}).nov),0))}% del volumen.`],['Canal club, el más productivo',`PriceSmart vende ${f1(D.cadp.find(c=>c.n=='PriceSmart').upa)} uds por visita, 2× el promedio de supermercados.`]];
 $('conc').innerHTML=CC.map((m,i)=>`<div class="msg"><div class="n">0${i+1}</div><div><b>${m[0]}</b><p>${m[1]}</p></div></div>`).join('');
-const NX=['Concentrar jornadas en PriceSmart y Éxito, y en viernes y sábado, donde cada visita rinde más.','Sostener Bogotá y Pereira, que crecieron más rápido en noviembre.','Reforzar degustación de Carnitas, Palomitas y Fajitas para ampliar la canasta.',`Evaluar un formato familiar: lo pide ${D.enc.dem[0].p}% de los consumidores.`];
+const NX=['PriceSmart Pereira: despachar Fajitas, reabastecer Palomitas y Carnitas, enviar kit de degustación y un técnico para el mueble.','Concentrar jornadas en PriceSmart y Éxito, y en viernes y sábado, donde cada visita rinde más.','Sostener Bogotá y Pereira, que crecieron más rápido en noviembre.','Reforzar degustación de Carnitas, Palomitas y Fajitas para ampliar la canasta.',`Evaluar un formato familiar: lo pide ${D.enc.dem[0].p}% de los consumidores.`];
 $('next').innerHTML='<div style="color:#8C97B8;font-size:14px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:8px">Próximos pasos</div>'+NX.map(t=>`<div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #1e3a8a;font-size:17px;color:#E4E9F7;line-height:1.4"><span style="color:#93c5fd">→</span><span>${t}</span></div>`).join('');
 $('proy').innerHTML=`≈ ${f(M.proy)}<small style="color:#8C97B8"> uds</small>`;$('proyt').textContent=`Acumulado estimado si se mantiene el ritmo reciente (~${f(M.rate_ex)} uds/semana, sin compras puntuales) del 3 al 31 de diciembre.`;
 
